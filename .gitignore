@@ -5,3 +5,4 @@
 /Packages/*
 !/Packages/com.zaytha.sps-vat-poi-module/
 !/Website/
+!README.md
