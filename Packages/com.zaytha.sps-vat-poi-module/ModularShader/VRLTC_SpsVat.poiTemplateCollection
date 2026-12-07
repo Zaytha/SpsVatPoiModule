@@ -1,0 +1,146 @@
+#T#SpsVatProperties
+//ifex _SpsVatEnabled==0
+[HideInInspector] m_start_SpsVat (" SpsVat--{reference_property:_SpsVatEnabled, button_help:{text:Tutorial,action:{type:URL,data:http://blog.zaytha.com/docs/sps-vats/},hover:Documentation}}", Float) = 0
+[ThryHideInInspector][ToggleUI]_SpsVatEnabled ("Enable", Float) = 0
+[Helpbox(1, 3, 1)] _SpsHelp ("This section uses the depth of an associated Sps Depth Penetraion, and triggers a Vertex Animation Texture. Guides on useage of this system and creation of your own effects can be found in the help link above or at 'http://blog.zaytha.com/docs/sps-vats/'--{onClick:{type:URL,data:http://blog.zaytha.com/docs/sps-vats/}}", Int) = 0
+_SpsVatPosTex ("Position Texture--{tooltip:Vat position texture, describes where vertex should move to.}", 2D) = "white" {}
+_SpsVatRotTex ("Rotation Texture--{tooltip:Vat rotation texture, stores normal and tangetn data.}", 2D) = "white" {}
+_SpsVatFrameCount ("FrameCount--{tooltip:Length of Vat animation, get this form awhereever you made the animation}", Float) = 0
+_SpsVatMinDist ("Min Dist--{tooltip:Min activation distance from VRCFury. Is min value from the Enable Depth Aniatmion in the SPS Plug}", Float) = 0
+_SpsVatMaxDist ("Max Dist--{tooltip:Max activation distance from VRCFury. Is max value from the Enable Depth Aniatmion in the SPS Plug}", Float) = 0
+_SpsVatBakedLength ("Baked Length--{tooltip:Length of the plug in SPS Plug.}", Float) = 0
+
+[HideInInspector] m_end_SpsVat ("SpsVat", Float) = 0
+//endex
+
+#T#SpsVatVariablesExposed
+//ifex _SpsVatEnabled==0
+float _SpsVatEnabled;
+
+sampler2D _SpsVatPosTex;
+sampler2D _SpsVatRotTex;
+
+float _SpsVatFrameCount;
+float _SpsVatMinDist;
+float _SpsVatMaxDist;
+float _SpsVatBakedLength;
+//endex
+
+#T#SpsVatFunctions
+//ifex _SpsVatEnabled==0
+// these functions all exist in sps, but bc of update to their terms I'm not allowed to touch
+// those anymore so have to do them all again here :)):):):):):):)
+float sps_vat_map(float value, float min1, float max1, float min2, float max2) {
+    return min2 + (value - min1) * (max2 - min2) / (max1 - min1);
+}
+
+float sps_vat_saturated_map(float value, float min, float max) {
+    return saturate(sps_vat_map(value, min, max, 0, 1));
+}
+
+// helper function to get current frame and next frames offset
+float2 sps_vat_get_uv_offset(float frame, float y_cord, float x_cord)
+{
+    // progress describes how far the animation is along the VAT, from 0 to 1
+    float progress = frame * (1/_SpsVatFrameCount);
+    float shifted_y_uv = 1 - (y_cord + progress);
+    // uv postition with shifted offset on the y for current frame
+    float2 frame_uv = float2(x_cord, shifted_y_uv);
+
+    return frame_uv;
+}
+// both normal and optional tangents are stored in the same rotation map, cursed fukcing encoding method what where they cooking
+float3 sps_vat_decode_rotation_texture(float4 data, float3 key)
+{
+    float3 x1 = data.w * key;
+    float3 x2 = cross(data.xyz, key);
+    float3 x3 = x1 + x2;
+    float3 x4 = cross(data.xyz, x3) * (2,2,2) + key;
+    return x4;
+}
+
+void sps_vertex_animation_texture(inout appdata v, in float2 worldSocketDist, in float worldLength)
+{
+    float dist_a = worldLength - (worldLength * _SpsVatMaxDist);
+    float dist_b = worldLength - (worldLength * _SpsVatMinDist);
+    float dist_fitted = sps_vat_saturated_map(worldSocketDist, dist_a, dist_b);
+
+    float x_uv_cord = v.uv1.x;
+    float y_uv_cord = (1 - v.uv1.y);
+
+    // find active frame
+    float active_frame = floor(dist_fitted * (_SpsVatFrameCount - 1));
+
+    // modulo by the frame range to find current frame, modified removes one to skip 1st frame
+    float current_frame = fmod((active_frame), _SpsVatFrameCount);
+    // don't sub to find next frame
+    float next_frame = fmod(active_frame+1, _SpsVatFrameCount);
+
+    // get the offset for curret and next frame
+    float2 current_frame_uv = sps_vat_get_uv_offset(current_frame, y_uv_cord, x_uv_cord);
+    float2 next_frame_uv = sps_vat_get_uv_offset(next_frame, y_uv_cord, x_uv_cord);
+
+    // sample positiion texture with offset uv for current and next frame
+    float4 pos_offset = tex2Dlod(_SpsVatPosTex, float4(current_frame_uv, 0, 0));
+    float4 next_pos_offset = tex2Dlod(_SpsVatPosTex, float4(next_frame_uv, 0, 0));
+
+    // sample rotation texture for normal
+    float4 rotation_sample = tex2Dlod(_SpsVatRotTex, float4(current_frame_uv, 0, 0));
+    float4 next_rotation_sample = tex2Dlod(_SpsVatRotTex, float4(next_frame_uv, 0, 0));
+
+    // normal map from rotation texture
+    float3 normal_offset = sps_vat_decode_rotation_texture(rotation_sample, float3(0,1,0));
+    float3 next_normal_offset = sps_vat_decode_rotation_texture(next_rotation_sample, float3(0,1,0));
+
+    // tangnet map from rotation texture
+    float3 tangent_offset = sps_vat_decode_rotation_texture(rotation_sample, float3(-1,0,0));
+    float3 next_tangent_offset = sps_vat_decode_rotation_texture(next_rotation_sample, float3(-1,0,0));
+
+    // Compare the length of the mesh in game after root scaling (baked) to the length of the cock for VATs (local)
+    float object_scale = worldLength / _SpsVatBakedLength;
+
+    // apply the offset to mesh
+
+    // step function for conditonals,
+    // 0 if false, 1 if true, using the modified houdini exporter, static points uv's are on the left side and should be ignored.
+    // don't know if this is the best way to go about doing this but it works : )
+    float static_point_conditional = step(0.0001, v.uv1.x);
+
+    // no interpolation
+    if (current_frame != 0 && next_frame == 0)
+    {
+        if (static_point_conditional) // only effect points that aren't static in the baked animation
+        {
+            v.vertex += pos_offset * object_scale;
+            v.normal = normalize(normal_offset);
+            // v.tangent = normalize(tangent_offset);
+        }
+        
+    }
+    // interpolation
+    else
+    {
+        float interpolation_alpha = 0;
+        interpolation_alpha = dist_fitted * (_SpsVatFrameCount - 1);
+
+        // find the fractional value for the lerp amount
+        interpolation_alpha = frac(interpolation_alpha);
+        // apply lerp value to offset
+        float4 lerp_pos = lerp(pos_offset, next_pos_offset, interpolation_alpha);
+        float3 lerp_normal = lerp(normal_offset, next_normal_offset, interpolation_alpha);
+        float3 lerp_tangent = lerp(tangent_offset, next_tangent_offset, interpolation_alpha);
+
+        if (static_point_conditional) // only effect points that aren't static in the baked animation
+        {
+            v.vertex += lerp_pos * object_scale;
+            v.normal = normalize(lerp_normal);
+            // v.tangent = normalize(lerp_tangent);
+        }
+    }
+}
+// magic call from sps, I've reached the limit of my graphics progammer larp I don't know shader stuff that well and am throuhgouhly in over my head
+// thank you for adding this though senky <3
+#define SPS_MODIFY_BAKE sps_vertex_animation_texture
+//endex
+
+

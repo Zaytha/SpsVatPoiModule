@@ -1,0 +1,7 @@
+/*
+!.gitignore
+!/.github/
+!/Packages/
+/Packages/*
+!/Packages/com.zaytha.sps-vat-poi-module/
+!/Website/
