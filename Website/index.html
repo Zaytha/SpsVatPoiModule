@@ -7,12 +7,67 @@
   <script type="module" src="https://unpkg.com/@fluentui/web-components@2.6.1"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" href="./favicon.ico">
+    <style>
+    body{
+      background-image: url('./images/starsparkle.gif');
+      background-size: 300px 150px;
+    }
+  </style>
+
+  <style>
+    .bannerContainer {
+      position: relative;
+      display: inline-block;
+      width: 100%;
+      height: auto;
+    }
+    .bannerImage {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .overlayImage {
+      position: absolute;
+      top: 0;
+      z-index: 10;
+      width: 25%;
+      opacity: 0.5;
+    }
+    .overlayImage2 {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      z-index: 10;
+      width: 40%;
+      opacity: 0.1;
+    }
+  </style>
 </head>
 <body>
   <div class="col align-items-center content">
+
+    <p>
+      <a>
+        <img src= "./images/unmute_me.gif" width="180">
+      </a>
+        <img src= "./images/if.gif" width="200">
+      </a>
+    </p>
+
+
+    <div class="audio-player" style="text-align: center; margin-top: 20px;">
+      <audio controls autoplay muted>
+        <source src="images/idc if goose used this song ive been sitting on this speicifc midi for years and fuck it im using it here.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
     <div id="listingInfo" class="col mb-4 w-100 align-items-center">
       {{~ if listingInfo.BannerImage; ~}}
-        <div class="bannerImage" style="background-image: url({{ listingInfo.BannerImageUrl }})"></div>
+        <div class="bannerContainer">
+          <div class="bannerImage" style="background-image: url('./images/newimage.png'); width: 100%; height: auto;"></div>
+          <img class="overlayImage" src="./images/homepage.jpg" alt="Overlay Image">
+          <img class="overlayImage2" src="./images/BANR092S.JPG" alt="Overlay Image">
+        </div>
       {{~ end; ~}}
       <h1>
         {{~ listingInfo.Name ~}}
@@ -97,6 +152,9 @@
     <div class="searchBlock">
       <fluent-text-field id="searchInput" placeholder="Search packages..." type="text" autoFocus></fluent-text-field>
     </div>
+    <p>
+      <img src= "./images/tumblr_1a4e00679210fa8d42dc83dd59839af0_4e11bca7_640.gif">
+    </p>
     <fluent-menu id="rowMoreMenu" hidden>
       <fluent-menu-item id="rowMoreMenuDownload">
         <svg slot="start" width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -215,6 +273,213 @@
         <a href="{{listingInfo.InfoLink.Url}}" target="_blank">{{ if listingInfo.InfoLink.Text; listingInfo.InfoLink.Text; else; "Lean More"; end; }}</a>
       </div>
     {{~ end; ~}}
+    <footer>
+      <br>
+      <p>
+        <img src= "./images/dancing_skeleton4.gif">
+      </p>
+
+      <p>
+        <a href="https://soundcloud.com/ilya-abramichev-614126046/tatsuro-yamashita-for-you-full">
+          <img src= "./images/foryou.png" width="200"
+              alt="this alumb gets taken offline like once a month you've got to go and find it">
+        </a>
+        <a href="https://vyletpony.bandcamp.com/album/monarch-of-monsters">
+          <img src= "./images/monarch.jpg" width="200"
+              alt="smile emoticon">
+        </a>
+        <a href="https://www.youtube.com/watch?v=KBEA6ZGzhbk&list=OLAK5uy_kfCNQSojZOuk2OJJfJHwVojoXTOsV6tGg">
+          <img src= "./images/thepowersthatb.jpg" width="200"
+              alt="The music video for On GP is the best music video of all time. Nothing else have ever come close to the feeling of what finishing a big project feels like. Can only hope to one day be this tired.">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://www.youtube.com/watch?v=ynushWpVzRE&list=PLnrox-vs11OSUAhTQ-JeGLBVEbWE2zSHR">
+          <img src= "./images/youlikemusic.jpg" width="200"
+              alt="think i listend to generate utopia like 50+ times after finding it">
+        </a>
+        <a href="https://www.youtube.com/watch?v=Cxd4LKSecEM">
+          <img src= "./images/Getz-gilberto.jpg" width="200"
+              alt="its not even about girl from ipanema dog DESAFINADO WAS ROBBED it 20x EASILY">
+        </a>
+        <a href="https://www.youtube.com/watch?v=XjCIYFNkNFw&t=381s">
+          <img src= "./images/nothing.jpg" width="200"
+              alt="and its LIIIIGHT WOOOORK ify ou can GEEET ITTTT and you can GEEET ITTTTT">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://femtanyl.bandcamp.com/album/chaser">
+          <img src= "./images/chaser.jpg" width="200"
+              alt="i ordred a chaser cassette and it never showed up :(">
+        </a>
+        <a href="https://homeshake.bandcamp.com/album/horsie-deluxe">
+          <img src= "./images/horsie.jpg" width="200"
+              alt="think homeshake is my most listened to like no compeition at this point">
+        </a>
+        <a href="https://4kcarpet.bandcamp.com/album/passengerprincess">
+          <img src= "./images/pp.jpg" width="200"
+              alt="only artist i've met irl :•}">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://vyletpony.bandcamp.com/album/carousel-an-examination-of-the-shadow-creekflow-and-its-life-as-an-afterthought">
+          <img src= "./images/carousel.jpg" width="200"
+              alt="i don't CARE vylet pony is on here twice carousel is SO HARD need to do soiemthign w/ it in the future">
+        </a>
+        <a href="https://geordiegreep.bandcamp.com/album/the-new-sound">
+          <img src= "./images/newsound.jpg" width="200"
+              alt="BLACK MIDIS BACK BABY!!!!!!!!!!!!!!!!!!">
+        </a>
+        <a href="https://patriciataxxon.bandcamp.com/album/visiting-narcissa">
+          <img src= "./images/narcissa.jpg" width="200"
+              alt="so real so real so real">
+        </a>
+      </p>
+      
+
+      <p>
+        <a href="https://oneohtrixpointnever.bandcamp.com/album/tranquilizer">
+          <img src= "./images/opn.jpg" width="200"
+              alt="opn my belvoed stealing visualizer for these in the future">
+        </a>
+        <a href="https://stomachbook.bandcamp.com/album/goodnight-hypnopomp">
+          <img src= "./images/stomachbook.jpg" width="200"
+              alt="filling the sodikken shaped hole in my heart">
+        </a>
+        <a href="https://lapfox.bandcamp.com/album/phwoa">
+          <img src= "./images/phwoa.jpg" width="200"
+              alt="lapfox might be the best to do it off all time">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://willyrodriguez.bandcamp.com/album/spirit-number">
+          <img src= "./images/spirtphone.jpg" width="200"
+              alt="OOOOOOOOH I DONT KNOWWWW EVEYRHTING IS GETTING OOOOOOLD">
+        </a>
+        <a href="https://geometriclullaby.bandcamp.com/album/--70">
+          <img src= "./images/desersands.jpg" width="200"
+              alt="if they can larp so can i">>
+        </a>
+        <a href="https://www.youtube.com/watch?v=qENPIoqMYoE&list=OLAK5uy_lsREF-8Mbd_6uyqzgXpDixELmqG0XCDnw">
+          <img src= "./images/c'estlavie.jpg" width="200"
+              alt="why is there no bandcamp for htis weeping">
+        </a>
+      </p>
+      
+      <p>
+        <a href="https://zzkillme.bandcamp.com/album/--3">
+          <img src= "./images/a1248495175_10.jpg" width="200"
+              alt="catcore my belvoedddd">
+        </a>
+        <a href="https://llnothingll.bandcamp.com/album/scars">
+          <img src= "./images/scars_pic.jpg" width="200">
+        </a>
+        <a href="https://windows96.bandcamp.com/album/one-hundred-mornings">
+          <img src= "./images/w96.jpg" width="200"
+              alt="my most listened to album like 6 years in a row lol">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://pilotredsky.bandcamp.com/album/promenade-ep">
+          <img src= "./images/prs.jpg" width="200"
+              alt="buh du DOOOOU DOU DA">
+        </a>
+        <a href="https://cojumdip.bandcamp.com/album/cojum-dip">
+          <img src= "./images/cojumdip.jpg" width="200"
+              alt="catcore my belvoedddd">
+        </a>
+          <img src= "./images/avatar pfp.png" width="200">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://hucknyc.bandcamp.com/album/huck">
+          <img src= "./images/huck.jpg" width="200"
+              alt="CRIMINALLY UNDERATED">
+        </a>
+        <img src= "./images/Screenshot_20250212_070942.png" width="200">
+        <a href="https://topazzz.bandcamp.com/track/turn-around">
+          <img src= "./images/topz.jpg" width="200"
+              alt="I think this is the first ever piece of music I bought. Would've been in 2016">
+        </a>
+        
+      </p>
+
+      <p>
+        <a href="https://www.youtube.com/watch?v=qENPIoqMYoE&list=OLAK5uy_lsREF-8Mbd_6uyqzgXpDixELmqG0XCDnw">
+          <img src= "./images/mustard.jpg" width="200">
+        </a>
+        <a href="https://thatbandofhers.bandcamp.com/album/invitation-to-hers">
+          <img src= "./images/hers.jpg" width="200">
+        </a>
+        <a href="https://gingerroot.bandcamp.com/album/rikki">
+          <img src= "./images/rikiki.jpg" width="200">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://homeshake.bandcamp.com/album/fresh-air">
+          <img src= "./images/a1002491322_16.jpg" width="200">
+        </a>
+        <a href="https://willwoodmusic.bandcamp.com/album/the-normal-album-2019-mix">
+          <img src= "./images/a3825010250_16.jpg" width="200">
+        </a>
+        <a href="https://www.youtube.com/watch?v=6I3R_dRJjvg&list=OLAK5uy_nUqeXp6s1pp2wipwAOYhGiUuAlMFnhC0U">
+          <img src= "./images/ab67616d0000b273441537eec4024d44c8acdbd2.jpg" width="200">
+        </a>
+      </p>
+
+      <p>
+        <a href="https://flyinglotus.bandcamp.com/album/youre-dead-deluxe-edition">
+          <img src= "./images/a2262334723_16.jpg" width="200">
+        </a>
+        <a href="https://austinweber.bandcamp.com/album/d-42">
+          <img src= "./images/a2629622163_16.jpg" width="200">
+        </a>
+        <a href="https://exocietymusic.bandcamp.com/album/ramona">
+          <img src= "./images/ramona.jpg" width="200">
+        </a>
+      </p>
+
+      <p>
+        <img src= "./images/asefash.png" width="200">
+        <a href="https://lightningbolt.bandcamp.com/album/wonderful-rainbow">
+          <img src= "./images/a4162878537_16.jpg" width="200">
+        </a>
+        <a href="https://saintpepsi.bandcamp.com/album/hit-vibes">
+          <img src= "./images/a1757771787_16.jpg" width="200">
+        </a>
+      </p>
+
+      
+
+
+
+      <p>
+        <img src= "./images/rainbow_line.gif">
+      </p>
+      <p>
+        <a href="https://sexfm.live/">
+          <img src= "./images/ilovesexfm.gif"
+              alt="I LOVE SEX FM!!!!!">
+        </a>
+        <a href="https://sexfm.live/">
+          <img src= "./images/djtolerant.png"
+              alt="I LOVE SEX FM!!!!!">
+        </a>
+      </p>
+      <p>
+        <img src= "./images/finfin.gif" width="150px">
+        <img src= "./images/blinkiescafe-q7.gif" width="150px">
+        <img src= "./images/ilymyfriends.gif" width="150px">
+        <img src= "./images/penis.png" width="150px">
+      </p>
+    </footer>
   </div>
   <script type="module" src="app.js"></script>
 </body>
